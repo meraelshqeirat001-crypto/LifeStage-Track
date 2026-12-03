@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d6b68"><title>LifeStage-Track | مسار النمو</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brandmark">✚</span><span><b>LifeStage-Track</b><small data-i18n="tagline">مسار النمو والرعاية الوقائية</small></span></a>
+  <div class="top-actions"><button class="iconbtn" id="langBtn" aria-label="Change language">EN</button><button class="iconbtn" id="backupBtn" title="Backup">⇧</button><button class="avatar" id="profileShortcut">LS</button></div>
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="side-label" data-i18n="workspace">مساحة العمل</div>
+  <button class="nav active" data-page="dashboard"><span>⌂</span><span data-i18n="dashboard">لوحة التحكم</span></button>
+  <button class="nav" data-page="profiles"><span>♙</span><span data-i18n="profiles">الملفات الشخصية</span></button>
+  <div class="side-label" data-i18n="care">المتابعة والرعاية</div>
+  <button class="nav" data-page="assessment"><span>◷</span><span data-i18n="assessment">تقييم المرحلة العمرية</span></button>
+  <button class="nav" data-page="growth"><span>⌁</span><span data-i18n="growth">متابعة النمو</span></button>
+  <button class="nav" data-page="screening"><span>✓</span><span data-i18n="screening">الفحوصات الوقائية</span></button>
+  <button class="nav" data-page="immunization"><span>✚</span><span data-i18n="immunization">المطاعيم</span></button>
+  <button class="nav" data-page="education"><span>▤</span><span data-i18n="education">التثقيف الصحي</span></button>
+  <button class="nav" data-page="alerts"><span>⚑</span><span data-i18n="alerts">التنبيهات</span><span class="nav-count" id="alertCount">0</span></button>
+  <button class="nav" data-page="reports"><span>▧</span><span data-i18n="reports">التقارير</span></button>
+  <div class="sidebar-bottom"><div class="privacy"><span>🔒</span><div><b data-i18n="privateTitle">بياناتك محمية</b><small data-i18n="privateText">تُحفظ على هذا الجهاز</small></div></div><button class="nav" data-page="settings"><span>⚙</span><span data-i18n="settings">الإعدادات</span></button></div>
+</aside>
+<main class="main">
+  <section class="page active" id="page-dashboard">
+    <div class="welcome"><div><p class="eyebrow" data-i18n="overview">نظرة عامة</p><h1 data-i18n="welcome">مرحباً بك في مسار النمو</h1><p class="muted" data-i18n="welcomeSub">تابع مراحل الحياة، وادعم الوقاية والكشف المبكر.</p></div><button class="primary" id="addProfileTop">＋ <span data-i18n="addPerson">إضافة ملف جديد</span></button></div>
+    <div class="stat-grid">
+      <article class="stat-card"><span class="stat-icon teal">♙</span><div><small data-i18n="peopleTracked">الأشخاص قيد المتابعة</small><strong id="statProfiles">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon amber">✓</span><div><small data-i18n="screeningsDone">فحوصات مسجلة</small><strong id="statScreenings">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon rose">⚑</span><div><small data-i18n="activeAlerts">تنبيهات تحتاج متابعة</small><strong id="statAlerts">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">▧</span><div><small data-i18n="reportsMade">تقارير منشأة</small><strong id="statReports">0</strong></div></article>
+    </div>
+    <div class="content-grid">
+      <article class="panel"><div class="panel-head"><div><h2 data-i18n="peopleOverview">الأشخاص والمتابعة</h2><p data-i18n="peopleOverviewSub">اختر ملفاً لعرض مرحلته العمرية</p></div><button class="text-btn" data-go="profiles" data-i18n="viewAll">عرض الكل</button></div><div id="dashboardProfiles" class="profile-list empty-state">لا توجد ملفات بعد. ابدأ بإضافة شخص للمتابعة.</div></article>
+      <article class="panel"><div class="panel-head"><div><h2 data-i18n="attention">تحتاج إلى الانتباه</h2><p data-i18n="attentionSub">تنبيهات مسجلة من قوائم الفحص</p></div><span class="pill danger" id="dashAlertPill">0</span></div><div id="dashboardAlerts" class="alert-list empty-state">لا توجد تنبيهات حالياً.</div></article>
+    </div>
+    <article class="panel stage-panel"><div class="panel-head"><div><h2 data-i18n="lifeCourse">الرعاية عبر مراحل الحياة</h2><p data-i18n="lifeCourseSub">مسار متابعة متكامل من الطفولة إلى الشيخوخة</p></div></div><div class="stage-cards">
+      <div class="stage-card"><span class="stage-emoji">🧸</span><b data-i18n="childhood">الطفولة والمدرسة</b><small>0–11 <span data-i18n="years">سنة</span></small></div>
+      <div class="stage-card"><span class="stage-emoji">🎒</span><b data-i18n="adolescence">المراهقة</b><small>12–17 <span data-i18n="years">سنة</span></small></div>
+      <div class="stage-card"><span class="stage-emoji">🌿</span><b data-i18n="adulthood">الشباب ومتوسطو العمر</b><small>18–64 <span data-i18n="years">سنة</span></small></div>
+      <div class="stage-card"><span class="stage-emoji">🌳</span><b data-i18n="older">كبار السن</b><small>65+ <span data-i18n="years">سنة</span></small></div>
+    </div></article>
+  </section>
+
+  <section class="page" id="page-profiles">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="workspace">مساحة العمل</p><h1 data-i18n="profiles">الملفات الشخصية</h1><p class="muted" data-i18n="profilesSub">أنشئ ملفات للأشخاص الذين تتابع نموهم وصحتهم.</p></div><button class="primary" id="addProfile">＋ <span data-i18n="addPerson">إضافة ملف جديد</span></button></div>
+    <div id="profilesList" class="profile-grid empty-state">لا توجد ملفات بعد.</div>
+  </section>
+
+  <section class="page" id="page-assessment">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="assessment">تقييم المرحلة العمرية</h1><p class="muted" data-i18n="assessmentSub">حدد العمر لعرض المجالات والمعالم المناسبة للمراجعة.</p></div></div>
+    <div class="panel form-panel"><div class="form-grid"><label><span data-i18n="chooseProfile">اختر الملف</span><select id="assessmentProfile"></select></label><label><span data-i18n="birthDate">تاريخ الميلاد</span><input type="date" id="assessmentDob"></label><label><span data-i18n="assessmentDate">تاريخ التقييم</span><input type="date" id="assessmentDate"></label></div><div class="inline-actions"><button class="primary" id="runAssessment" data-i18n="showMilestones">عرض المرحلة والمعالم</button></div></div>
+    <div id="assessmentResult" class="assessment-result"></div>
+  </section>
+
+  <section class="page" id="page-growth">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="growth">متابعة النمو ونمط الحياة</h1><p class="muted" data-i18n="growthSub">سجل القياسات والمؤشرات لمتابعة التغير بمرور الوقت.</p></div></div>
+    <div class="panel"><div class="form-grid"><label><span data-i18n="chooseProfile">اختر الملف</span><select id="growthProfile"></select></label><label><span data-i18n="date">التاريخ</span><input type="date" id="growthDate"></label><label><span data-i18n="heightCm">الطول (سم)</span><input type="number" id="height" min="0" step="0.1" placeholder="مثال: 120"></label><label><span data-i18n="weightKg">الوزن (كغ)</span><input type="number" id="weight" min="0" step="0.1" placeholder="مثال: 25"></label><label><span data-i18n="bp">ضغط الدم (اختياري)</span><input id="bp" placeholder="120/80"></label><label><span data-i18n="notes">ملاحظات</span><input id="growthNotes" placeholder="..."></label></div><div class="inline-actions"><button class="primary" id="saveGrowth" data-i18n="saveMeasurement">حفظ القياس</button></div></div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="measurementHistory">سجل القياسات</h2><span class="muted" data-i18n="growthDisclaimer">لا تُفسر القياسات منفردة دون مخططات ومعايير مناسبة.</span></div><div class="table-wrap"><table><thead><tr><th data-i18n="date">التاريخ</th><th data-i18n="person">الشخص</th><th data-i18n="heightCm">الطول (سم)</th><th data-i18n="weightKg">الوزن (كغ)</th><th>BMI</th><th data-i18n="notes">ملاحظات</th></tr></thead><tbody id="growthRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="page-screening">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="screening">الفحوصات الوقائية</h1><p class="muted" data-i18n="screeningSub">سجل الفحوصات المناسبة للعمر والتاريخ الصحي.</p></div></div>
+    <div class="panel"><div class="form-grid"><label><span data-i18n="chooseProfile">اختر الملف</span><select id="screenProfile"></select></label><label><span data-i18n="screeningType">نوع الفحص</span><select id="screenType"><option>ضغط الدم</option><option>سكر الدم</option><option>صحة الفم والأسنان</option><option>النظر والسمع</option><option>النمو والتطور</option><option>الصحة النفسية</option><option>خطر السقوط</option><option>الذاكرة والإدراك</option><option>التغذية</option><option>فحص وقائي آخر</option></select></label><label><span data-i18n="date">التاريخ</span><input type="date" id="screenDate"></label><label><span data-i18n="result">النتيجة / الملاحظة</span><input id="screenResult" placeholder="..."></label><label><span data-i18n="followup">الإجراء أو المتابعة</span><select id="screenFollow"><option value="routine">متابعة روتينية</option><option value="review">مراجعة مقدم الرعاية</option><option value="urgent">تقييم عاجل حسب الحالة</option></select></label></div><div class="inline-actions"><button class="primary" id="saveScreen" data-i18n="saveScreening">حفظ الفحص</button></div></div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="screenHistory">سجل الفحوصات</h2></div><div class="table-wrap"><table><thead><tr><th data-i18n="date">التاريخ</th><th data-i18n="person">الشخص</th><th data-i18n="screeningType">نوع الفحص</th><th data-i18n="result">النتيجة</th><th data-i18n="followup">المتابعة</th></tr></thead><tbody id="screenRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="page-immunization">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="immunization">متابعة المطاعيم</h1><p class="muted" data-i18n="immunizationSub">سجل الجرعات وتواريخها وموعد الجرعة القادمة.</p></div></div>
+    <div class="notice info">ℹ️ <span data-i18n="vaccineNotice">الجدول المعروض أداة تنظيمية فقط. تحقق من جدول وزارة الصحة الأردنية الأحدث ومن بطاقة المطاعيم ومقدم الرعاية؛ لا تعتمد على التطبيق لتحديد الاستحقاق.</span></div>
+    <div class="panel"><div class="form-grid"><label><span data-i18n="chooseProfile">اختر الملف</span><select id="vaccineProfile"></select></label><label><span data-i18n="vaccineName">اسم المطعوم / الجرعة</span><input id="vaccineName" placeholder="..."></label><label><span data-i18n="doseDate">تاريخ إعطاء الجرعة</span><input type="date" id="vaccineDate"></label><label><span data-i18n="nextDose">موعد الجرعة القادمة</span><input type="date" id="nextVaccineDate"></label></div><div class="inline-actions"><button class="primary" id="saveVaccine" data-i18n="saveVaccine">حفظ المطعوم</button></div></div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="vaccineHistory">سجل المطاعيم</h2></div><div class="table-wrap"><table><thead><tr><th data-i18n="person">الشخص</th><th data-i18n="vaccineName">المطعوم</th><th data-i18n="doseDate">تاريخ الجرعة</th><th data-i18n="nextDose">الجرعة القادمة</th></tr></thead><tbody id="vaccineRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="page-education">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="education">التثقيف الصحي</h1><p class="muted" data-i18n="educationSub">رسائل وقائية موجزة حسب المرحلة العمرية.</p></div></div>
+    <div class="education-grid" id="educationCards"></div>
+  </section>
+
+  <section class="page" id="page-alerts">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="alerts">التنبيهات</h1><p class="muted" data-i18n="alertsSub">مراجعة الحالات التي تحتاج متابعة أو إحالة.</p></div></div>
+    <div class="notice warning">⚠️ <span data-i18n="alertNotice">التنبيهات إرشادية ولا تمثل تشخيصاً. عند وجود أعراض شديدة أو خطر فوري، اطلب الرعاية الطبية الطارئة.</span></div>
+    <div class="panel"><div id="alertsList" class="alert-list empty-state">لا توجد تنبيهات.</div></div>
+  </section>
+
+  <section class="page" id="page-reports">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="care">المتابعة والرعاية</p><h1 data-i18n="reports">التقارير</h1><p class="muted" data-i18n="reportsSub">أنشئ تقرير متابعة قابل للطباعة أو الحفظ بصيغة PDF.</p></div></div>
+    <div class="panel"><div class="form-grid"><label><span data-i18n="chooseProfile">اختر الملف</span><select id="reportProfile"></select></label><label><span data-i18n="reportMonth">شهر التقرير</span><input type="month" id="reportMonth"></label></div><div class="inline-actions"><button class="primary" id="generateReport" data-i18n="generateReport">إنشاء التقرير</button><button class="secondary" id="printReport" data-i18n="printPdf">طباعة / حفظ PDF</button></div></div>
+    <div class="panel report-preview" id="reportPreview"><div class="empty-state" data-i18n="reportEmpty">اختر ملفاً وشهراً ثم أنشئ التقرير.</div></div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="reportArchive">أرشيف التقارير</h2></div><div id="reportArchive" class="archive-list"></div></div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="workspace">مساحة العمل</p><h1 data-i18n="settings">الإعدادات</h1><p class="muted" data-i18n="settingsSub">إدارة اللغة والنسخ الاحتياطي والخصوصية.</p></div></div>
+    <div class="settings-grid">
+      <article class="panel"><h2 data-i18n="language">اللغة</h2><p class="muted" data-i18n="languageSub">اختر لغة واجهة التطبيق.</p><button class="secondary" id="settingsLang">العربية / English</button></article>
+      <article class="panel"><h2 data-i18n="backupRestore">النسخ الاحتياطي والاستعادة</h2><p class="muted" data-i18n="backupSub">صدّر بياناتك إلى ملف JSON أو استعد نسخة محفوظة.</p><div class="stack-actions"><button class="primary" id="exportBackup" data-i18n="exportBackup">تصدير نسخة احتياطية</button><label class="upload-btn"><span data-i18n="restoreBackup">استعادة نسخة احتياطية</span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div></article>
+      <article class="panel"><h2 data-i18n="privacy">الخصوصية والسلامة</h2><p data-i18n="privacyText">لا يتطلب التطبيق حساباً. تُخزن البيانات محلياً في متصفح هذا الجهاز. لا تدخل بيانات تعريفية حساسة، ولا تشارك النسخ الاحتياطية إلا مع جهة موثوقة. امسح البيانات عند استخدام جهاز مشترك.</p><button class="danger-btn" id="clearData" data-i18n="clearData">حذف جميع البيانات المحلية</button></article>
+      <article class="panel"><h2 data-i18n="about">حول التطبيق</h2><p><b>LifeStage-Track | مسار النمو</b></p><p class="muted" data-i18n="aboutText">أداة تعليمية وتنظيمية لمتابعة مراحل الحياة والفحوصات الوقائية. لا تقدم تشخيصاً ولا تستبدل الرعاية الصحية المهنية.</p><span class="version">Version 1.0.0</span></article>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="profileModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow" data-i18n="newProfile">ملف جديد</p><h2 data-i18n="addPerson">إضافة ملف جديد</h2></div><button class="close" data-close="profileModal">×</button></div>
+<form id="profileForm"><label><span data-i18n="displayName">الاسم أو الرمز التعريفي</span><input id="personName" required maxlength="50" placeholder="مثال: طفل 1"></label><div class="form-grid"><label><span data-i18n="birthDate">تاريخ الميلاد</span><input type="date" id="personDob" required></label><label><span data-i18n="sex">الجنس (اختياري)</span><select id="personSex"><option value="">—</option><option value="female">أنثى</option><option value="male">ذكر</option><option value="other">آخر / غير محدد</option></select></label></div><label><span data-i18n="relationship">صلة القرابة / الدور (اختياري)</span><input id="personRelation" placeholder="..."></label><label><span data-i18n="profileNotes">ملاحظات صحية عامة (اختياري)</span><textarea id="personNotes" rows="2"></textarea></label><div class="modal-actions"><button type="button" class="secondary" data-close="profileModal" data-i18n="cancel">إلغاء</button><button class="primary" type="submit" data-i18n="saveProfile">حفظ الملف</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<footer><span>LifeStage-Track</span><span data-i18n="footerNote">أداة تعليمية مساندة — ليست بديلاً عن التقييم الطبي.</span></footer>
+<script src="app.js"></script>
+</body></html>
